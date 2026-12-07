@@ -686,7 +686,7 @@ def getMapOfAllBonds(client):
     instruments: InstrumentsService = client.instruments
     r = pd.DataFrame(
         instruments.bonds(instrument_status=InstrumentStatus.INSTRUMENT_STATUS_ALL).instruments,
-        columns=['name','figi','ticker','class_code']
+        columns=['name','figi','ticker' ''','class_code' ''' ]
         )
     return r
 def getBondInfoByFigi(figi, allBonds):
@@ -772,5 +772,6 @@ if __name__ == "__main__":
     #for key in yieldOfAllBonds:
     #    yieldOfAllBonds[key]=str(yieldOfAllBonds[key])
     # print(moex.loadyield_of_bondByTicker('XS2157526315', bondsInfo))
+    
     loadCredentilas(sys.argv[1])
     run(yieldOfAllBonds, 'Лист номер один', spreadsheetId=os.environ['GOOGLE_SPREADSHEET_ID'])
