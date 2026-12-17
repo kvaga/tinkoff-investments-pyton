@@ -11,7 +11,7 @@ if [ ! -f "$cert_file" ]; then
 	cat $root_cert > $cert_file && \
 	echo "" >> $cert_file && \
 	cat $sub_cert >> $cert_file && \
-	echo "Downloaded [$cert_file] certificate"
+	echo "Downloaded [$cert_file] certificate" && export REQUESTS_CA_BUNDLE="$cert_file"
 	rm "$root_cert" "$sub_cert" > /dev/null
 fi
 echo "You should make [export REQUESTS_CA_BUNDLE=\"\$HOME/certs/moex_certs.pem\"]"
