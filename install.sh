@@ -36,3 +36,4 @@ function install(){
 	oauth2client gspread google-auth google-api-python-client || { return 6 }
 }
 install
+
