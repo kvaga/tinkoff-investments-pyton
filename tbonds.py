@@ -1,8 +1,8 @@
 # from tinkoff.invest import Client
 from t_tech.invest import Client
 import os, sys
-from tlib import cast_money, print_portfolio_bonds_info, get_bonds_dataframe_from_portfolio,get_date_time
-from glib import google_sheet_store_portfolio_dataframe
+from lib.tlib import cast_money, print_portfolio_bonds_info, get_bonds_dataframe_from_portfolio,get_date_time
+from lib.glib import google_sheet_store_portfolio_dataframe
 from datetime import datetime
 
 def prepare_bonds_array_to_store_to_google_sheets(data, values):

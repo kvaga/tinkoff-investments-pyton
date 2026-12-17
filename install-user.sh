@@ -1,9 +1,9 @@
 #!/bin/bash
 
-function apt_install(){
-	for i in "$@"; do
-		echo -n "Apt Installing [$i]..."
-		sudo apt install -y "$i" 1>/dev/null || {
+function pip_install(){
+	for i in $@; do
+		echo -n "Pip Installing [$i]..."
+		pip install --upgrade "$i" 1>/dev/null || {
 			echo "[ ERROR ]"
 			return 1
 		}
@@ -16,8 +16,18 @@ function download_certificates(){
 }
 
 function install(){
+	export REQUESTS_CA_BUNDLE="$HOME/certs/moex_certs.pem"
 	download_certificates || { return 1; }
-	pip_install google-api-python-client oauth2client gspread google-auth google-api-python-client || { return 2; }
-	pip install t-tech-investments --index-url https://opensource.tbank.ru/api/v4/projects/238/packages/pypi/simple || { return 3;}
+	#python3.12 -m venv venv || { return 2; }
+	#source venv/bin/activate || { return 3; }
+	pip_install pandas google-api-python-client oauth2client gspread google-auth google-api-python-client || { return 4; }
+	pip install t-tech-investments --index-url https://opensource.tbank.ru/api/v4/projects/238/packages/pypi/simple || { return 5;}
+	#pip install t-tech-investments \
+  	#-i https://mirror.yandex.ru/pypi/simple \
+  	#--extra-index-url https://opensource.tbank.ru/api/v4/projects/238/packages/pypi/simple \
+  	#--trusted-host mirror.yandex.ru \
+  	#--trusted-host opensource.tbank.ru \
+  	#--default-timeout=100
+
 }
 install
