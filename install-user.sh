@@ -1,12 +1,14 @@
+#!/bin/bash
+
 function apt_install(){
-        for i in "$@"; do
-                echo -n "Apt Installing [$i]..."
-                sudo apt-get install -y "$i" 1>/dev/null || {
-                        echo "[ ERROR ]"
-                        return 1
-                }
-                echo "[ OK ]"
-        done
+	for i in "$@"; do
+		echo -n "Apt Installing [$i]..."
+		sudo apt install -y "$i" 1>/dev/null || {
+			echo "[ ERROR ]"
+			return 1
+		}
+		echo "[ OK ]"
+	done
 }
 
 function download_certificates(){
@@ -18,3 +20,4 @@ function install(){
 	pip_install google-api-python-client oauth2client gspread google-auth google-api-python-client || { return 2; }
 	pip install t-tech-investments --index-url https://opensource.tbank.ru/api/v4/projects/238/packages/pypi/simple || { return 3;}
 }
+install
