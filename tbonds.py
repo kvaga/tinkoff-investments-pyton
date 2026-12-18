@@ -17,6 +17,7 @@ def prepare_bonds_array_to_store_to_google_sheets(data, values):
                     row['average_buy_price'], \
                     row['currency'], \
                     row['nkd'],\
+                    row['current_price'],\
                     row['account_id'], \
                     row['account_name']\
                       ])
@@ -25,10 +26,9 @@ def run(tbank_token, google_project_credentials_file, google_spreadsheet_id, goo
     with Client(tbank_token) as client:
         accounts = client.users.get_accounts().accounts
         prepared_bonds_for_storing = []
-        prepared_bonds_for_storing.append(['name ('+get_date_time()+')','figi', 'ticker', 'quantity','expected_yield','average_buy_price', 'currency', 'nkd', 'account_id', 'account_name'])
+        prepared_bonds_for_storing.append(['name ('+get_date_time()+')','figi', 'ticker', 'quantity','expected_yield','average_buy_price', 'currency', 'nkd', 'current_price', 'account_id', 'account_name'])
         for acc in accounts:
-            portfolio = client.operations.get_portfolio(account_id=acc.id)
-            df = get_bonds_dataframe_from_portfolio(portfolio, acc)
+            df = get_bonds_dataframe_from_portfolio(client, acc)
             print(df)
             prepare_bonds_array_to_store_to_google_sheets(df, prepared_bonds_for_storing)
         google_sheet_store_portfolio_dataframe(prepared_bonds_for_storing, google_sheet_name, google_project_credentials_file, google_spreadsheet_id)

@@ -1,4 +1,4 @@
-from t_tech.invest import PortfolioPosition
+from t_tech.invest import PortfolioPosition, InstrumentIdType
 import pandas as pd
 from datetime import datetime
 
@@ -10,10 +10,30 @@ def get_date_time():
 def cast_money(v):
     return v.units + v.nano / 1e9 # nano - 9 нулей
 
-def get_bonds_dataframe_from_portfolio(p : PortfolioPosition, acc):
-    df = pd.DataFrame([portfolio_pose_bond_todict(p, acc) for p in p.positions if p.instrument_type == "bond"])
+def get_bonds_dataframe_from_portfolio(client, acc):
+    portfolio = client.operations.get_portfolio(account_id=acc.id)
+    df = pd.DataFrame([portfolio_pose_bond_todict(p, acc, client) for p in portfolio.positions if p.instrument_type == "bond"])
     return df
-def portfolio_pose_bond_todict(p, acc):
+
+def get_bond_emitent_info(client, p):
+    bond = client.instruments.bond_by(
+                 id_type=InstrumentIdType.INSTRUMENT_ID_TYPE_UID,
+                 id=p.instrument_uid
+    ).instrument
+    # 2. Получаем информацию об активе
+    asset = client.instruments.get_asset_by(id=bond.asset_uid).asset
+    # 3. Если у актива привязан бренд, запрашиваем его название
+    issuer_name = asset.name
+    if asset.brand and asset.brand.uid:
+                     brand = client.instruments.get_brands_by(id=asset.brand.uid)
+                     issuer_name = brand.name        
+                     print(f"Выпуск: {bond.name} | Эмитент: {issuer_name}")
+                     return issuer_name
+
+def portfolio_pose_bond_todict(p, acc, client):
+        # print(p)
+        # 1. Получаем данные облигации и её asset_uid
+        # issuer_name = get_bond_emitent_info(client, p)
         r = {
             'name': p.ticker or p.figi, 
             'figi': p.figi,
@@ -24,6 +44,7 @@ def portfolio_pose_bond_todict(p, acc):
             'average_buy_price': cast_money(p.average_position_price),
             'currency': p.average_position_price.currency,
             'nkd': cast_money(p.current_nkd),
+            'current_price': cast_money(p.current_price),
             'account_id' : acc.id,
             'account_name': acc.name
         }

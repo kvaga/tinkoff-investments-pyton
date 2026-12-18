@@ -20,7 +20,7 @@ function install(){
 	download_certificates || { return 1; }
 	#python3.12 -m venv venv || { return 2; }
 	#source venv/bin/activate || { return 3; }
-	pip_install pandas google-api-python-client oauth2client gspread google-auth google-api-python-client || { return 4; }
+	pip_install pandas google-api-python-client oauth2client gspread google-auth || { return 4; }
 	pip install t-tech-investments --index-url https://opensource.tbank.ru/api/v4/projects/238/packages/pypi/simple || { return 5;}
 	#pip install t-tech-investments \
   	#-i https://mirror.yandex.ru/pypi/simple \
