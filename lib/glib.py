@@ -13,8 +13,8 @@ def google_clear_sheet(sheet_name, service, spreadsheet_id, range_for_clear_data
                                                        body=body ).execute( )
 
 
-def google_sheet_fulfill(google_sheets_service, spreadsheet_id, sheet_name, values):
-    google_clear_sheet(sheet_name, google_sheets_service, spreadsheet_id)
+def google_sheet_fulfill(google_sheets_service, spreadsheet_id, sheet_name, values, range_for_clear_data='A1:AZ'):
+    google_clear_sheet(sheet_name, google_sheets_service, spreadsheet_id, range_for_clear_data)
     log('Storing data to the sheet {}'.format(sheet_name))
     body = {
         'valueInputOption' : 'RAW',
@@ -25,7 +25,7 @@ def google_sheet_fulfill(google_sheets_service, spreadsheet_id, sheet_name, valu
     r = google_sheets_service.spreadsheets().values().batchUpdate(spreadsheetId=spreadsheet_id, body=body).execute()
 
 
-def google_sheet_store_portfolio_dataframe(values, google_sheet_name, google_project_credentials_file, google_spreadsheet_id):
+def google_sheet_store_portfolio_dataframe(values, google_sheet_name, google_project_credentials_file, google_spreadsheet_id, range_for_clear_data='A1:AZ'):
     credentials = ServiceAccountCredentials.from_json_keyfile_name(google_project_credentials_file,
                                                             ['https://www.googleapis.com/auth/spreadsheets',
                                                                      'https://www.googleapis.com/auth/drive'])
@@ -35,4 +35,4 @@ def google_sheet_store_portfolio_dataframe(values, google_sheet_name, google_pro
     log("Google Sheet URL: {}".format('https://docs.google.com/spreadsheets/d/' + google_spreadsheet_id))
     log("Replacing NaN values in a dataframe before saving to google sheet...")
     log("Google service: {}".format(service))
-    google_sheet_fulfill(service,google_spreadsheet_id,google_sheet_name, values)
+    google_sheet_fulfill(service,google_spreadsheet_id,google_sheet_name, values, range_for_clear_data)
