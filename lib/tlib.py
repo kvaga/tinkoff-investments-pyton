@@ -31,9 +31,6 @@ def get_bond_emitent_info(client, p):
                      return issuer_name
 
 def portfolio_pose_bond_todict(p, acc, client):
-        # print(p)
-        # 1. Получаем данные облигации и её asset_uid
-        # issuer_name = get_bond_emitent_info(client, p)
         r = {
             'name': p.ticker or p.figi, 
             'figi': p.figi,
