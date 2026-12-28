@@ -28,6 +28,11 @@ function install(){
   	#--trusted-host mirror.yandex.ru \
   	#--trusted-host opensource.tbank.ru \
   	#--default-timeout=100
+	
+	# pip install playwright
+	pip install -i https://tsinghua.edu.cn --default-timeout=100 playwright
+	playwright install chromium
+
 
 }
 install

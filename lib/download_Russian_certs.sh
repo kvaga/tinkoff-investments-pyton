@@ -11,6 +11,7 @@ if [ ! -f "$cert_file" ]; then
 	cat $root_cert > $cert_file && \
 	echo "" >> $cert_file && \
 	cat $sub_cert >> $cert_file && \
+	cat /etc/ssl/certs/ca-certificates.crt >> $cert_file && \
 	echo "Downloaded [$cert_file] certificate" && export REQUESTS_CA_BUNDLE="$cert_file"
 	rm "$root_cert" "$sub_cert" > /dev/null
 fi
