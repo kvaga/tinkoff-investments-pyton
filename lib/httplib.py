@@ -42,14 +42,13 @@ def http_get2(url, verify):
     resp = http_insecure.request("GET", url, headers=headers, timeout=15)
     return resp.data.decode("utf-8")
 
-from playwright.sync_api import sync_playwright
-
-def http_get_via_chromium_browser(url):
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context(ignore_https_errors=True)
-        page = context.new_page()
-        page.goto(url, wait_until="networkidle", timeout=30000)
-        html = page.content()
-        browser.close()
-        return html
+# from playwright.sync_api import sync_playwright
+# def http_get_via_chromium_browser(url):
+#     with sync_playwright() as p:
+#         browser = p.chromium.launch(headless=True)
+#         context = browser.new_context(ignore_https_errors=True)
+#         page = context.new_page()
+#         page.goto(url, wait_until="networkidle", timeout=30000)
+#         html = page.content()
+#         browser.close()
+#         return html
