@@ -6,6 +6,7 @@ from lib.httplib import http_get_json, http_get, http_get2
 import os
 import re
 import traceback
+import sys
 
 pattern = re.compile(r"\$?(?:SU|RU)[0-9A-Z]{10}")
 
@@ -38,4 +39,6 @@ class GetHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(f"{response}".encode())
 
-HTTPServer(("0.0.0.0", 8080), GetHandler).serve_forever()
+port=int(sys.argv[1])
+print("Port Listening: {}".format(port))
+HTTPServer(("0.0.0.0", port), GetHandler).serve_forever()
