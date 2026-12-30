@@ -6,7 +6,7 @@ function push(){
     rm -r lib/__pycache__/
     git add *
     git add -f lib/ && \
-    git commit -m "$1" && \
+    git commit -m "$@" && \
     git status && \
     git push
 }
