@@ -4,6 +4,11 @@ import googleapiclient.discovery
 from oauth2client.service_account import ServiceAccountCredentials
 from lib.commonlib import log
 
+def google_clear_sheet_2(sheet_name, service, spreadsheet_id):
+    log('Clearing [{}] sheet of [{}] spreadsheet...'.format(sheet_name, spreadsheet_id))
+    body = {}
+    resultClear = service.spreadsheets( ).values( ).clear( spreadsheetId=spreadsheet_id, range=sheet_name,
+                                                       body=body ).execute( )
 
 def google_clear_sheet(sheet_name, service, spreadsheet_id, range_for_clear_data='A1:AZ'):
     log('Clearing [{}] range of [{}] sheet of [{}] spreadsheet...'.format(range_for_clear_data, sheet_name, spreadsheet_id))
@@ -11,10 +16,9 @@ def google_clear_sheet(sheet_name, service, spreadsheet_id, range_for_clear_data
     body = {}
     resultClear = service.spreadsheets( ).values( ).clear( spreadsheetId=spreadsheet_id, range=range_all,
                                                        body=body ).execute( )
-
-
 def google_sheet_fulfill(google_sheets_service, spreadsheet_id, sheet_name, values, range_for_clear_data='A1:AZ'):
-    google_clear_sheet(sheet_name, google_sheets_service, spreadsheet_id, range_for_clear_data)
+    # google_clear_sheet(sheet_name, google_sheets_service, spreadsheet_id, range_for_clear_data)
+    google_clear_sheet_2(sheet_name, google_sheets_service, spreadsheet_id)
     log('Storing data to the sheet {}'.format(sheet_name))
     body = {
         'valueInputOption' : 'RAW',

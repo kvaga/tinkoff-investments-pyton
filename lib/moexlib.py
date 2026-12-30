@@ -11,9 +11,30 @@ def moex_get_traded_boards_bonds(moex_host, verify=False):
     response=lib.httplib.http_get_json(url, verify)
     for item in response['boards']['data']:
         tradedBoards.append([item[2], item[3], market])
-    return tradedBoards
+    return tradedBoards        
 
-def fetch_moex_bonds_market_date(moex_host, verify=False):
+def fetch_moex_bonds_data_with_emitents(moex_host, verify=False):
+            start=0
+            tradedBoards = []
+            columns_added=False
+            while True:
+                url = "{}/iss/securities.json?engine=stock&market=bonds&is_trading=1&iss.meta=off&iss.only=securities&start={}".format(moex_host, start)
+                response=lib.httplib.http_get_json(url, verify)
+                count_of_rows=0
+                rows = response["securities"]["data"]
+                if not rows:
+                    break
+                if not columns_added:
+                    tradedBoards.append(response["securities"]["columns"])
+                    tradedBoards[0][0]="{} [{}]".format(tradedBoards[0][0],get_formatted_current_timstamp())
+                    columns_added=True
+                for item in rows:
+                    count_of_rows+=1
+                    tradedBoards.append(item)
+                start+=count_of_rows
+            return tradedBoards
+
+def fetch_moex_bonds_market_data(moex_host, verify=False):
     array_bonds_market_data=[]
     array_bonds_securities=[]
     traded_baords_bonds=moex_get_traded_boards_bonds(moex_host, verify)
