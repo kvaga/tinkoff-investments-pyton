@@ -15,7 +15,6 @@ if __name__ == "__main__":
     log("Getting Bonds info with emitent from [{}] site".format(MOEX_HOST_PREFIX))
     bonds_info_with_emitent=lib.moexlib.fetch_moex_bonds_data_with_emitents(MOEX_HOST_PREFIX)
     log("Received bonds info with emitent from [{}] site".format(MOEX_HOST_PREFIX))
-    print(bonds_info_with_emitent)
     log("Uploading bond's info with emitent to the [{}] sheet of the [{}] spreadsheet".format(BONDS_INFO_WITH_EMITENT_SHEET_NAME,SPREADSHEET_ID))
     lib.glib.google_sheet_store_portfolio_dataframe(bonds_info_with_emitent, BONDS_INFO_WITH_EMITENT_SHEET_NAME, google_project_credentials_file, SPREADSHEET_ID, "A1:BZ")
     log("Uploaded bond's info with emitent to the [{}] sheet of the [{}] spreadsheet".format(BONDS_INFO_WITH_EMITENT_SHEET_NAME, SPREADSHEET_ID))
